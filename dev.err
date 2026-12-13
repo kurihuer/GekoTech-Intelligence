@@ -1,0 +1,1 @@
+Telegram sendMessage falló: {"ok":false,"error_code":400,"description":"Bad Request: chat not found"}

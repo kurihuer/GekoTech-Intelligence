@@ -1,0 +1,19 @@
+{
+  "name": "geo-link",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generador de enlaces, imágenes y píxeles con captura de IP + geolocalización",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node tools/dev-server.js",
+    "test": "node tools/test-e2e.js && node tools/test-capture.js",
+    "test:capture": "node tools/test-capture.js",
+    "vapid": "node tools/gen-vapid.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.9",
+    "web-push": "^4.0.0"
+  }
+}

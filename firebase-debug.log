@@ -1,0 +1,23 @@
+[debug] [2026-12-04T21:30:47.201Z] ----------------------------------------------------------------------
+[debug] [2026-12-04T21:30:47.204Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\gdalo\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js apps:list --project geolink-7385
+[debug] [2026-12-04T21:30:47.204Z] CLI Version:   15.38.1
+[debug] [2026-12-04T21:30:47.204Z] Platform:      win32
+[debug] [2026-12-04T21:30:47.204Z] Node Version:  v24.21.0
+[debug] [2026-12-04T21:30:47.204Z] Detected Agent: unknown
+[debug] [2026-12-04T21:30:47.204Z] Time:          Fri Dec 04 2026 15:30:47 GMT-0600 (hora estándar central)
+[debug] [2026-12-04T21:30:47.204Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-04T21:30:47.216Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-04T21:30:47.216Z] > authorizing via signed-in user (gdaniloalvarez@gmail.com)
+[debug] [2026-12-04T21:30:47.233Z] Checked if tokens are valid: true, expires at: 1796423039462
+[debug] [2026-12-04T21:30:47.234Z] Checked if tokens are valid: true, expires at: 1796423039462
+[debug] [2026-12-04T21:30:47.235Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/geolink-7385:searchApps pageSize=100
+[debug] [2026-12-04T21:30:47.609Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/geolink-7385:searchApps 404
+[debug] [2026-12-04T21:30:47.609Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/geolink-7385:searchApps {"error":{"code":404,"message":"Firebase project 423543229133 not found.","status":"NOT_FOUND"}}
+[debug] [2026-12-04T21:30:47.610Z] Request to https://firebase.googleapis.com/v1beta1/projects/geolink-7385:searchApps?pageSize=100 had HTTP Error: 404, Firebase project 423543229133 not found.
+[debug] [2026-12-04T21:30:47.612Z] FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/geolink-7385:searchApps?pageSize=100 had HTTP Error: 404, Firebase project 423543229133 not found.
+    at responseToError (C:\Users\gdalo\AppData\Roaming\npm\node_modules\firebase-tools\lib\responseToError.js:53:12)
+    at RetryOperation._fn (C:\Users\gdalo\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:470:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[error] 
+[error] Error: Failed to list Firebase apps. See firebase-debug.log for more info.

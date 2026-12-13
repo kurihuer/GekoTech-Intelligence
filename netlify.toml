@@ -1,0 +1,70 @@
+[build]
+  functions = "netlify/functions"
+  publish = "public"
+
+# ── Rutas de tracking ───────────────────────────────────────────────
+# Netlify descarta la query definida en el `to` de un redirect 200, así que
+# el slug se lee de event.path dentro de cada función (/r/abc123).
+[[redirects]]
+  from = "/r/*"
+  to = "/.netlify/functions/track"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/i/*"
+  to = "/.netlify/functions/track-image"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/px/*"
+  to = "/.netlify/functions/pixel"
+  status = 200
+  force = true
+
+# ── Panel ──────────────────────────────────────────────────────────
+# Alias explícito: no depender del catch-all para /panel.
+[[redirects]]
+  from = "/panel"
+  to = "/index.html"
+  status = 200
+
+# SPA: cualquier ruta desconocida sirve el panel.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# ── Cabeceras globales ───────────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "geolocation=(self)"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# ── Página de captura: sin caché ni indexado ───────────────────────────
+[[headers]]
+  for = "/v/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex"
+
+# ── PWA ────────────────────────────────────────────────────────────────
+# El SW debe revalidarse siempre para no servir una versión vieja del panel.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

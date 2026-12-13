@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SystemUpdate" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/screen_bg</item>
+        <item name="android:statusBarColor">@color/screen_bg</item>
+        <item name="android:navigationBarColor">@color/screen_bg</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColorPrimary">@color/screen_fg</item>
+        <item name="android:textColorSecondary">@color/screen_muted</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>
